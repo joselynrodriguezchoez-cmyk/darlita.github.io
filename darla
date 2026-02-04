@@ -1,0 +1,1046 @@
+<html>
+<head>
+<title>Guardianes del Medio Ambiente</title>
+  
+<style>
+body{
+  margin:0;
+  padding: 0;
+  width: 94%;
+  height: 100%;
+  background: linear-gradient(135deg,#eafff2,#c8f7dc);
+}
+
+/* BIENVENIDA */
+#bienvenida{
+ position:fixed;
+  inset:0;
+ background:linear-gradient(135deg,#a5d6a7,#81c784,#4db6ac);
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ z-index:1000;
+}
+.bienvenida-box{
+ background:white;
+ padding:40px;
+ border-radius:30px;
+ width:90%;
+ max-width:520px;
+ box-shadow:0 15px 30px rgba(0,0,0,0.4);
+ animation:zoom 1s;
+}
+@keyframes zoom{
+    from{transform:scale(0.7);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* MENU */
+.menu{
+    background:#2e7d32;
+    padding:12px;
+    position:sticky;
+    top:0;
+    z-index:10;
+}
+.menu button{
+    background:#66bb6a;
+    color:white;
+    border:none;
+    border-radius:25px;
+    padding:10px 16px;
+    margin:5px;
+    font-size:14px;
+    cursor:pointer;
+}
+.menu button:hover{
+    background:#388e3c;
+    transform:scale(1.1);
+}
+
+/* PANEL */
+.panel{
+    background:#ffffff;
+    margin:0;
+    padding:15px 30px;
+    width:100%;
+    max-width:none;
+    border-radius:0;
+}
+
+/* SECCIONES */
+.seccion{
+    display:none;
+    background:white;
+    margin:0;
+    padding:40px;
+    border-radius:0;
+    width:100%;
+    max-width:none;
+    min-height:100vh;
+    animation:fade 0.6s;
+}
+.activa{display:block;}
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h1,h2,h3{color:#1b5e20;}
+p{font-size:17px; text-align:justify; line-height:1.6;}
+
+button{
+    padding:12px 24px;
+    margin:6px;
+    border:none;
+    border-radius:20px;
+    background:#4caf50;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{
+    background:#2e7d32;
+    transform:scale(1.05);
+}
+
+img{border-radius:20px; margin:10px; max-width:100%;}
+
+.mensaje{
+    font-size:20px;
+    padding:10px;
+    margin:10px;
+    display:none;
+    border-radius:15px;
+}
+.bien{background:#c8e6c9;}
+.mal{background:#ffcdd2;color:#b71c1c;}
+
+/* ECONOTICIAS */
+.econo-contenedor{
+    width:100%;
+}
+.encabezado{
+    background:#63b3ed;
+    color:white;
+    padding:12px;
+    font-weight:bold;
+    border-radius:15px;
+}
+.titulo-verde{
+    color:#6aa84f;
+    font-size:22px;
+    margin:15px 0;
+}
+.cuadro{
+    display:flex;
+    gap:15px;
+    border-bottom:1px solid #ddd;
+    padding-bottom:15px;
+    margin-bottom:15px;
+    text-align:left;
+}
+.cuadro img{
+    width:120px;
+    height:80px;
+    object-fit:cover;
+    border-radius:12px;
+}
+.cuadro h3{
+    margin:0;
+    font-size:16px;
+}
+.cuadro p{
+    margin-top:5px;
+    font-size:14px;
+    color:#555;
+}
+
+/* BIODIVERSIDAD */
+.contenedor{
+    .contenedor{
+    max-width:1200px;
+    margin:0 auto;
+    padding:20px; 
+    background:linear-gradient(#eafff2,#c8f7dc);
+    border-radius:15px;
+}
+.titulo{
+    text-align:center;
+    background:#b8e3e1;
+    color:#1f4f2e;
+    font-size:48px;
+    font-weight:bold;
+    padding: 0;
+}
+.seccion-bio{
+    background:#dff4f3;
+    margin:20px 0;
+    padding:25px;
+    border-radius:15px;
+}
+.seccion-bio h2{
+    color:#1f4f2e;
+    margin-top:0;
+}
+.fila{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+.cuadro-bio{
+    background:#eaf9f8;
+    padding:25px;
+    border-radius:15px;
+    flex:1;
+    min-width:300px;
+}
+.cuadro-bio h3{
+    color:#1f4f2e;
+    text-align:center;
+}
+.cuadro-bio p, .cuadro-bio li{
+    font-size:14px;
+}
+.imagen{
+    text-align:center;
+}
+.imagen img{
+    max-width:100%;
+}
+.lista{
+    padding-left:20px;
+}
+.planeta{
+    background:#d2f0ed;
+    text-align:center;
+    padding:20px;
+    border-radius:15px;
+}
+.especies{
+    text-align:center;
+    margin:20px;
+}
+.especies h3{
+    color:#1f4f2e;
+}
+.iconos{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    gap:15px;
+}
+.icono{
+    width:120px;
+}
+.icono img{
+    width:60px;
+}
+.porcentaje{
+    color:#b22222;
+    font-weight:bold;
+}
+</style>
+
+<script>
+let puntos=0;
+
+function entrar(){
+    document.getElementById("bienvenida").style.display="none";
+    mostrar('inicio');
+}
+
+function mostrar(id){
+    document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('activa'));
+    document.getElementById(id).classList.add('activa');
+}
+
+function responder(ok){
+    const m=document.getElementById("mensaje");
+    m.style.display="block";
+    if(ok){
+        puntos++;
+        m.textContent="✅ ¡Excelente acción ecológica!";
+        m.className="mensaje bien";
+    }else{
+        m.textContent="❌ Pensemos mejor en el planeta";
+        m.className="mensaje mal";
+    }
+    document.getElementById("puntosSpan").textContent=puntos;
+    if(puntos>=20) document.getElementById("nivel").textContent="Guardián del Planeta 🏅";
+}
+
+// Funciones que faltaban
+function sumar(){puntos++; document.getElementById("puntosSpan").textContent=puntos;}
+function P(ok){responder(ok);}
+</script>
+</head>
+<body>
+
+<!-- BIENVENIDA -->
+<div id="bienvenida">
+<div class="bienvenida-box">
+<h1>🌍 Bienvenido Guardián del Planeta 🌱</h1>
+<p>Aprende, juega y cuida el medio ambiente</p>
+<button onclick="entrar()">✨ Comenzar ✨</button>
+</div>
+</div>
+
+<!-- MENU -->
+<div class="menu">
+<button onclick="mostrar('inicio')">🏠 Inicio</button>
+<button onclick="mostrar('econoticias')">📰 Econoticias</button>
+<button onclick="mostrar('videos')">🎥 Videos</button>
+<button onclick="mostrar('Preguntas')">❓Juegos y Preguntas </button>
+</div>
+
+
+<div id="mensaje" class="mensaje"></div> 
+
+<!-- INICIO -->
+<div id="inicio" class="seccion" style="font-family:'Arial', sans-serif; margin:30px;">
+
+  <h1 style="text-align:center; font-size:48px; color:#2e7d32; margin-bottom:20px;">
+    🌍 Cuidemos el Medio Ambiente 🌱
+  </h1>
+  <p style="text-align:center; font-size:20px; line-height:1.6; max-width:900px; margin:0 auto 40px; color:#555;">
+    El medio ambiente es el hogar de todos los seres vivos y debemos protegerlo. 
+    Es el espacio donde se desarrollan las interacciones entre las sociedades humanas y la naturaleza.
+  </p>
+
+  <!-- BIODIVERSIDAD -->
+  <div class="contenedor" style="max-width:1200px; margin:0 auto;">
+
+    <div class="titulo" style="text-align:center; font-size:36px; color:#1b5e20; margin-bottom:30px;">BIODIVERSIDAD 🌱</div>
+
+    <!-- Sección 1: Qué es biodiversidad -->
+    <div class="seccion-bio fila" style="display:flex; flex-wrap:wrap; gap:20px; align-items:center; margin-bottom:40px;">
+      <div class="cuadro-bio" style="flex:1; min-width:280px; background:linear-gradient(135deg,#a8e6cf,#dcedc8); padding:20px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15); transition:0.3s; cursor:pointer;">
+        <h2 style="color:#2e7d32; font-size:28px;">¿Qué es biodiversidad? 🐾</h2>
+        <p style="font-size:16px; line-height:1.5; color:#1b5e20;">
+          La biodiversidad refiere a la pluralidad de seres vivos, microorganismos, plantas y animales, que interactúan entre sí.
+        </p>
+      </div>
+      <div class="imagen" style="flex:1; min-width:280px; text-align:center;">
+<img src="https://cdn.pixabay.com/photo/2024/02/07/15/20/animals-8559304_1280.png" alt="Animales" style="width:100%; max-width:350px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.2);">
+      </div>
+    </div>
+
+    <!-- Por qué proteger -->
+    <div class="seccion-bio" style="background:#fff9c4; padding:25px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15); margin-bottom:40px;">
+      <h2 style="color:#f57f17; font-size:28px;">¿Por qué debemos proteger la biodiversidad? 🌿</h2>
+      <p style="font-size:16px; line-height:1.5; color:#5d4037;">
+        La biodiversidad es fundamental para la subsistencia de los seres vivos, pues mantiene el equilibrio de los ecosistemas y de nuestra propia supervivencia.
+      </p>
+    </div>
+
+    <!-- Composición de la biodiversidad -->
+    <div class="seccion-bio" style="margin-bottom:40px;">
+      <h2 style="text-align:center; font-size:28px; color:#2e7d32;">¿Cómo se compone la biodiversidad? 🌱</h2>
+      <div class="fila" style="display:flex; flex-wrap:wrap; gap:20px; margin-top:20px; justify-content:center;">
+
+        <div class="cuadro-bio" style="flex:1; min-width:250px; background:#e1f5fe; padding:20px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15); transition:0.3s; cursor:pointer;">
+          <h3 style="color:#0277bd;">DIVERSIDAD DE ECOSISTEMAS 🌳</h3>
+          <p style="color:#01579b;">Sistemas donde se concibe la vida, como ecosistemas y biomas.</p>
+        </div>
+
+        <div class="cuadro-bio" style="flex:1; min-width:250px; background:#f3e5f5; padding:20px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15); transition:0.3s; cursor:pointer;">
+          <h3 style="color:#6a1b9a;">DIVERSIDAD GENÉTICA 🧬</h3>
+          <p style="color:#4a148c;">Incluye el conjunto de genes de especies o individuos. Ejemplo: razas o subespecies.</p>
+        </div>
+
+        <div class="cuadro-bio" style="flex:1; min-width:250px; background:#fff3e0; padding:20px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15); transition:0.3s; cursor:pointer;">
+          <h3 style="color:#ef6c00;">DIVERSIDAD TAXONÓMICA 🐾</h3>
+          <p style="color:#e65100;">Hace referencia a las diversas especies: clases, géneros y reinos.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Grandes amenazas -->
+    <div class="seccion-bio fila" style="display:flex; flex-wrap:wrap; gap:20px; margin-bottom:40px;">
+
+      <div class="cuadro-bio" style="flex:1; min-width:280px; background:#ffcdd2; padding:20px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+        <h3 style="color:#c62828;">Grandes amenazas ⚠️</h3>
+        <ul style="padding-left:20px; color:#880e4f; line-height:1.6;">
+          <li>La creación de infraestructuras</li>
+          <li>La tala indiscriminada</li>
+          <li>La mega minería</li>
+          <li>Especies invasoras</li>
+          <li>La contaminación</li>
+          <li>Cambio climático</li>
+          <li>Sobreexplotación de especies</li>
+        </ul>
+      </div>
+
+      <div class="cuadro-bio" style="flex:1; min-width:280px; background:#fff9c4; padding:20px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15);">
+        <p style="color:#f57f17; line-height:1.6;">
+          La biodiversidad se ve afectada por modificaciones o extinciones de hábitat. 
+          La desaparición de una especie pone en riesgo a muchas otras, incluida la nuestra.
+ <img src="https://th.bing.com/th/id/R.3606f1604d5dc8392c70c9a58c2e93f4?rik=%2fEDPVWRkA3t6tg&riu=http%3a%2f%2fi1.wp.com%2fcomofuncionaque.com%2fwp-content%2fuploads%2f2015%2f06%2fLa-biodiversidad-ayuda-a-que-los-diferentes-ecosistemas-se-desarrollen-y-sigan-existiendo.jpg%3ffit%3d1024%252C641&ehk=l5L%2bNKmfwT%2br4SgTuqIsLdkiog7tMakxskNP8D6R9ts%3d&risl=&pid=ImgRaw&r=0" style="width:50%; border-radius:30px; box-shadow:0 5px 15px rgba(0,0,0,02);">.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="planeta" style="background:#e8f5e9; padding:25px; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.15); margin-bottom:40px;">
+      <h3 style="text-align:center; color:#2e7d32; font-size:28px;">Una de cuatro especies está en riesgo de extinción 🐾</h3>
+
+      <div class="iconos" style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:20px;">
+        <div class="icono" style="text-align:center; flex:0 1 120px; transition:0.3s; cursor:pointer;">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.8PQYcjByo6Qa56x8HBABFQHaFg?rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100%; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2); transform:scale(1); transition:0.3s;" onmouseover="this.style.transform='scale(1.1) rotate(3deg)'" onmouseout="this.style.transform='scale(1)'">
+          <p>Anfibios</p>
+          <p class="porcentaje" style="color:#2e7d32; font-weight:bold;">40%</p>
+        </div>
+        <div class="icono" style="text-align:center; flex:0 1 120px;">
+          <img src="https://www.revistamijardin.es/wp-content/uploads/2021/01/iStock-1174647631.jpg" style="width:100%; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+          <p>Coníferas</p>
+          <p class="porcentaje" style="color:#2e7d32; font-weight:bold;">34%</p>
+        </div>
+        <div class="icono" style="text-align:center; flex:0 1 120px;">
+          <img src="https://tse1.mm.bing.net/th/id/OIP.vOBiqJronfsY0VnKhIGXtwHaFE?w=1216&h=832&rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100%; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+          <p>Corales</p>
+          <p class="porcentaje" style="color:#2e7d32; font-weight:bold;">33%</p>
+        </div>
+        <div class="icono" style="text-align:center; flex:0 1 120px;">
+          <img src="https://tse4.mm.bing.net/th/id/OIP.L8RTdn2fa3dzKSvSRN_raAHaEo?rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100%; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,02);">.
+          <p>Tiburones y rayas</p>
+          <p class="porcentaje" style="color:#2e7d32; font-weight:bold;">31%</p>
+        </div>
+        <div class="icono" style="text-align:center; flex:0 1 120px;">
+          <img src="https://i.pinimg.com/originals/60/71/d2/6071d245ef87535fd1b18581d8ec5878.jpg" style="width:100%; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+          <p>Crustáceos</p>
+          <p class="porcentaje" style="color:#2e7d32; font-weight:bold;">27%</p>
+        </div>
+        <div class="icono" style="text-align:center; flex:0 1 120px;">
+          <img src="https://tse3.mm.bing.net/th/id/OIP.MjRJm2cRjmdclnPhWWHMogHaE8?rs=1&pid=ImgDetMain&o=7&rm=3" style="width:100%; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+          <p>Mamíferos</p>
+          <p class="porcentaje" style="color:#2e7d32; font-weight:bold;">25%</p>
+        </div>
+        <div class="icono" style="text-align:center; flex:0 1 120px;">
+          <img src="https://animalesis.com/wp-content/uploads/Aves-1-1024x1024.jpg" style="width:100%; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2);">
+          <p>Aves</p>
+          <p class="porcentaje" style="color:#2e7d32; font-weight:bold;">14%</p>
+        </div>
+      </div>
+
+      <p style="text-align:center; color:#555; margin-top:15px;">
+        * Las especies evaluadas incluyen langostas, cangrejos y camarones de agua dulce
+      </p>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ECONOTICIAS  -->
+<div id="econoticias" class="seccion" style="font-family:Arial, sans-serif; margin:20px;">
+
+  <div class="encabezado" style="font-size: 36px; font-weight:bold; color:#2e7d32; text-align:center; margin-bottom:15px;">
+    🌿 ECONOTICIAS 
+  </div>
+
+  <!-- Contenedor de tarjetas ordenadas -->
+  <div id="tarjetas-container" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:20px; justify-items:center;">
+    <!-- Tarjetas se agregarán con JS -->
+  </div>
+
+  <!-- Botón divertido -->
+  <div style="text-align:center; margin-top:20px;">
+    <button id="ver-mas" 
+            style="padding:10px 20px; font-size:16px; background:#2e7d32; color:white; border:none; border-radius:10px; cursor:pointer; transition:0.3s;">
+      🌟 Ver más noticias
+    </button>
+  </div>
+
+</div>
+
+<script>
+const noticias = [
+  {titulo:"📜Normas y leyes para la naturaleza ", texto:"Normas y leyes para proteger la naturaleza y la biodiversidad.", color:"#e8f5e9", border:"#2e7d32", img:"https://ecopational.com/wp-content/uploads/2024/04/verdant-realm-is-depicted-with-gavel-symbolizing-idea-universal-ecological-justice-1536x1024.jpg"},
+  {titulo:"⚡ Biocarburantes al 14%", texto:"Transporte más verde y energía sostenible.", color:"#fff3e0", border:"#ef6c00", img:"https://tse1.mm.bing.net/th/id/OIP.gjAzt1UzhZMDYk8iv16EvAHaEc?rs=1&pid=ImgDetMain&o=7&rm=3"},
+  {titulo:"♻️ Economía circular", texto:"Reutiliza, recicla y reduce en todos los productos.", color:"#e1f5fe", border:"#0277bd", img:"https://holisimavida.com/wp-content/uploads/Las-4-leyes-de-la-naturaleza-768x576.jpg"},
+  {titulo:"🔊 Reducción de ruido urbano", texto:"Ciudades más tranquilas para humanos y animales.", color:"#f3e5f5", border:"#6a1b9a", img:"https://images.unsplash.com/photo-1504384308090-c894fdcc538d"},
+  {titulo:"🌊 Conservación de océanos", texto:"Protege la vida marina y evita la contaminación.", color:"#f1f8e9", border:"#689f38", img:"https://images.unsplash.com/photo-1507525428034-b723cf961d3e"},
+  {titulo:"🌱 Reforestación", texto:"Plantemos árboles y cuidemos nuestros bosques.", color:"#fffde7", border:"#fbc02d", img:"https://images.unsplash.com/photo-1506744038136-46273834b3fb"},
+  {titulo:"🔋 Energías renovables", texto:"Energía solar, eólica e hidráulica para un planeta limpio.", color:"#ffe0b2", border:"#fb8c00", img:"https://images.unsplash.com/photo-1518837695005-2083093ee35b"},
+  {titulo:"🐾 Protección de fauna", texto:"Salvemos animales en peligro de extinción.", color:"#fce4ec", border:"#d81b60", img:"https://www.espaciohonduras.net/images/Honduras/Datos_generales/La_importancia_de_la_conservacion_de_la_fauna/La_importancia_de_la_conservacion_de_la_fauna.jpg"}
+];
+
+const container = document.getElementById('tarjetas-container');
+
+function crearTarjeta(noticia) {
+  const tarjeta = document.createElement('div');
+  tarjeta.className = 'tarjeta';
+  tarjeta.style.cssText = `
+    background:${noticia.color};
+    width:250px;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    overflow:hidden;
+    cursor:pointer;
+    transition:0.3s;
+    transform:translateY(-20px);
+    opacity:0;
+  `;
+  tarjeta.innerHTML = `
+    <img src="${noticia.img}" style="width:100%; height:140px; object-fit:cover; border-bottom:3px solid ${noticia.border}">
+    <div style="padding:10px;">
+      <h3 style="margin:0; font-size:18px; color:#1b5e20;">${noticia.titulo}</h3>
+      <p style="margin:5px 0 0; color:#33691e; font-size:14px;">${noticia.texto}</p>
+    </div>
+  `;
+  container.appendChild(tarjeta);
+
+  // Animación de entrada
+  setTimeout(() => {
+    tarjeta.style.transform = 'translateY(0)';
+    tarjeta.style.opacity = '1';
+  }, Math.random()*500);
+
+  // Hover efecto pop y brillo
+  tarjeta.addEventListener('mouseover', () => {
+    tarjeta.style.transform = 'scale(1.08) rotateZ(1deg)';
+    tarjeta.style.boxShadow = '0 15px 30px rgba(0,0,0,0.4)';
+  });
+  tarjeta.addEventListener('mouseout', () => {
+    tarjeta.style.transform = 'scale(1) rotateZ(0deg)';
+    tarjeta.style.boxShadow = '0 8px 20px rgba(0,0,0,0.15)';
+  });
+}
+
+// Cargar inicial
+noticias.forEach(noticia => crearTarjeta(noticia));
+
+// Botón ver más noticias
+document.getElementById('ver-mas').addEventListener('click', () => {
+  noticias.forEach(noticia => crearTarjeta(noticia));
+});
+</script>
+
+
+
+<!-- VIDEOS  -->
+<div id="videos" class="seccion" style="font-family: 'Arial', sans-serif; margin:20px;">
+  <h2 style="text-align:center; font-size:36px; color:#2e7d32; margin-bottom:30px;">🎬 Videos </h2>
+
+  <!-- Contenedor de tarjetas de video -->
+  <div id="videos-container" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:25px; justify-items:center;">
+    <!-- Videos se agregan con JS -->
+  </div>
+
+  <!-- Botón ver más -->
+  <div style="text-align:center; margin-top:30px;">
+    <button id="ver-mas-videos" 
+            style="padding:12px 25px; font-size:18px; background:#2e7d32; color:white; border:none; border-radius:15px; cursor:pointer; transition:0.3s;">
+      🌟 Ver más videos
+    </button>
+  </div>
+</div>
+
+<script>
+// Datos de 10 videos
+const videos = [
+  {
+    titulo:"Economía Circular ♻️",
+    id:"_MosbMVHIgU",
+    descripcion:"Aprende cómo funciona la economía circular.",
+    color:"#e1f5fe"
+  },
+  {
+    titulo:"Energías Renovables ⚡",
+    id:"xKxrkht7CpY",
+    descripcion:"Tipos de energías renovables explicadas de forma sencilla.",
+    color:"#fff3e0"
+  },
+  {
+    titulo:"Cambio Climático 🌡️",
+    id:"EtW2rrLHs08",
+    descripcion:"Impactos del cambio climático y soluciones.",
+    color:"#fce4ec"
+  },
+  {
+    titulo:"Protección de Fauna 🐾",
+    id:"nvUqnpicSd0",
+    descripcion:"Cómo proteger animales en peligro de extinción.",
+    color:"#e8f5e9"
+  },
+  {
+    titulo:"Reforestación 🌱",
+    id:"OSzXWZ8JSd8",
+    descripcion:"La importancia de plantar árboles y cuidar los bosques.",
+    color:"#fffde7"
+  }
+];
+const containerVideos = document.getElementById("videos-container");
+let indiceVideos = 0;
+
+// Crear tarjeta de video
+function crearVideo(video) {
+  const card = document.createElement("div");
+  card.style.cssText = `
+    background:${video.color};
+    width:100%;
+    max-width:320px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.2);
+    overflow:hidden;
+    transition:0.3s;
+    transform:translateY(-30px);
+    opacity:0;
+  `;
+
+  card.innerHTML = `
+    <img 
+      src="https://img.youtube.com/vi/${video.id}/hqdefault.jpg"
+      style="width:100%; height:180px; object-fit:cover;"
+      alt="Miniatura del video"
+    >
+
+    <div style="padding:15px; text-align:center;">
+      <h3 style="margin:0; font-size:20px; color:#1b5e20;">
+        ${video.titulo}
+      </h3>
+
+      <p style="font-size:14px; color:#33691e; margin:10px 0;">
+        ${video.descripcion}
+      </p>
+
+      <a href="https://www.youtube.com/watch?v=${video.id}" 
+         target="_blank" 
+         style="
+           display:inline-block;
+           padding:10px 18px;
+           background:#d32f2f;
+           color:white;
+           border-radius:20px;
+           text-decoration:none;
+           font-weight:bold;
+           transition:0.3s;
+         ">
+        ▶️ Ver en YouTube
+      </a>
+    </div>
+  `;
+
+  containerVideos.appendChild(card);
+
+  setTimeout(() => {
+    card.style.transform = "translateY(0)";
+    card.style.opacity = "1";
+  }, Math.random() * 400);
+}
+
+// Mostrar videos sin repetir
+function mostrarVideos(cantidad = 3) {
+  const siguientes = videos.slice(indiceVideos, indiceVideos + cantidad);
+
+  siguientes.forEach(video => crearVideo(video));
+  indiceVideos += siguientes.length;
+
+  if (indiceVideos >= videos.length) {
+    const btn = document.getElementById("ver-mas-videos");
+    btn.disabled = true;
+    btn.innerText = "No hay más videos 🎬";
+    btn.style.background = "#9e9e9e";
+    btn.style.cursor = "default";
+  }
+}
+
+// Mostrar los primeros videos
+mostrarVideos(3);
+
+// Botón ver más
+document.getElementById("ver-mas-videos").addEventListener("click", () => {
+  mostrarVideos(3);
+});
+</script>
+
+
+
+<!-- Preguntas -->
+<div id="Preguntas" class="seccion" style="font-family:'Arial', sans-serif; margin:20px;">
+  <a href="darla.html" target="_blank" style="text-decoration:none;">
+    <button style="padding:12px 25px; font-size:18px; background:#4caf50; color:white; border:none; border-radius:15px; cursor:pointer; margin-bottom:20px;">
+      📘 JUEGOS
+    </button>
+  </a>
+
+  <section id="preguntas">
+    <h2 style="text-align:center; font-size:36px; color:#1b5e20; margin-bottom:30px;">
+      <span class="movible">¿Cuánto Sabes?</span>
+    </h2>
+
+    <form id="quiz-form" style="display:flex; flex-direction:column; gap:20px;">
+
+      <!-- Generaremos preguntas con JS para tener colores y animación diferente -->
+
+    </form>
+
+    <div style="text-align:center; margin-top:20px;">
+      <button type="button" id="enviar-quiz" 
+              style="padding:12px 30px; font-size:18px; background: linear-gradient(45deg,#2e7d32,#81c784); color:white; border:none; border-radius:15px; cursor:pointer; transition:0.3s;">
+        Enviar Respuestas ✅
+      </button>
+    </div>
+
+    <div id="resultado-quiz" style="margin-top:30px; font-weight:bold; font-size:20px; text-align:center;"></div>
+  </section>
+</div>
+
+<script>
+// Preguntas y respuestas
+const preguntas = [
+  {preg:"¿Qué es el reciclaje?", opciones:["Tirar la basura","Reutilizar materiales","Quemar la basura"], correcta:"b"},
+  {preg:"¿Cuál de estos materiales se puede reciclar?", opciones:["Plástico","Comida","Tierra"], correcta:"a"},
+  {preg:"¿Qué color de contenedor se usa para el papel?", opciones:["Verde","Azul","Rojo"], correcta:"b"},
+  {preg:"¿Qué acción ayuda a cuidar el agua?", opciones:["Dejar el grifo abierto","Usar solo lo necesario","Tirar basura al río"], correcta:"b"},
+  {preg:"¿Cuál es una fuente de energía renovable?", opciones:["Carbón","Petróleo","Energía solar"], correcta:"c"},
+  {preg:"¿Qué debemos hacer con la basura?", opciones:["Tirarla en la calle","Separarla correctamente","Quemarla"], correcta:"b"},
+  {preg:"¿Qué gas es el principal causante del calentamiento global?", opciones:["Oxígeno","Dióxido de carbono (CO₂)","Nitrógeno"], correcta:"b"},
+  {preg:"¿Qué se debe hacer con las pilas usadas?", opciones:["Tirarlas a la basura común","Enterrarlas","Llevarlas a un punto de reciclaje"], correcta:"c"},
+  {preg:"¿Cuál de estas acciones reduce la contaminación?", opciones:["Usar transporte público","Usar el auto para todo","Quemar basura"], correcta:"a"},
+  {preg:"¿Qué significa reducir?", opciones:["Usar más recursos","Disminuir el consumo","Tirar cosas nuevas"], correcta:"b"}
+];
+
+// Colores para cada tarjeta
+const colores = ["#e3f2fd","#fce4ec","#e8f5e9","#fff3e0","#f3e5f5","#fffde7","#f1f8e9","#ffe0b2","#e1bee7","#dcedc8"];
+
+const form = document.getElementById("quiz-form");
+
+// Crear tarjetas de preguntas
+preguntas.forEach((p, i) => {
+  const tarjeta = document.createElement("div");
+  tarjeta.style.cssText = `
+    background: ${colores[i]};
+    padding:15px;
+    border-radius:15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    transform: translateX(${i % 2 === 0 ? "-100%" : "100%"});
+    opacity:0;
+    transition: all 0.6s ease;
+  `;
+  tarjeta.classList.add("tarjeta-pregunta");
+  tarjeta.innerHTML = `
+    <p style="font-size:18px; font-weight:bold; color:#1b5e20;">${i+1}. ${p.preg}</p>
+    ${p.opciones.map((op, idx) => 
+      `<label style="display:block; margin:5px 0; cursor:pointer; font-size:16px;">
+         <input type="radio" name="pregunta${i+1}" value="${String.fromCharCode(97+idx)}"> ${op}
+       </label>`
+    ).join("")}
+  `;
+  form.appendChild(tarjeta);
+
+  // Animación de entrada con delay
+  setTimeout(() => {
+    tarjeta.style.transform = "translateX(0)";
+    tarjeta.style.opacity = "1";
+  }, i*200);
+});
+
+// Función para enviar respuestas
+document.getElementById("enviar-quiz").addEventListener("click", () => {
+  let puntaje = 0;
+  preguntas.forEach((p, i) => {
+    const resp = document.querySelector(`input[name=pregunta${i+1}]:checked`);
+    if(resp && resp.value === p.correcta) puntaje++;
+  });
+
+  const resultadoDiv = document.getElementById("resultado-quiz");
+  resultadoDiv.innerHTML = `Obtuviste ${puntaje} de ${preguntas.length} respuestas correctas.`;
+
+  if(puntaje === preguntas.length){
+    resultadoDiv.innerHTML += " 🎉 ¡Perfecto! Eres un experto ambiental.";
+    resultadoDiv.style.color = "#2e7d32";
+  } else if(puntaje >= 7){
+    resultadoDiv.innerHTML += " 👍 Muy bien, sigue aprendiendo.";
+    resultadoDiv.style.color = "#388e3c";
+  } else if(puntaje >= 4){
+    resultadoDiv.innerHTML += " 🙂 Bien, pero puedes mejorar.";
+    resultadoDiv.style.color = "#f9a825";
+  } else {
+    resultadoDiv.innerHTML += " 😅 Necesitas estudiar más sobre el medio ambiente.";
+    resultadoDiv.style.color = "#d32f2f";
+  }
+
+  // Animación de bounce
+  resultadoDiv.style.transform = "scale(1.2)";
+  setTimeout(()=> resultadoDiv.style.transform="scale(1)", 500);
+});
+</script>
+
+ 
+
+<footer>
+        <p>&copy; 2026 Colegio Francisco García Jiménez - Creado por Darla Barre</p>
+    </footer>
+
+</body>
+</html>
+<html>
+<head>
+<title>🌍 Juegos del Planeta</title>
+
+<style>
+body{margin:0;text-align:center;font-family:Arial;background:#e8f5e9}
+h1{color:#2e7d32}
+button{
+  margin:4px;padding:8px 14px;font-size:15px;
+  background:#2e7d32;color:#fff;border:none;
+  border-radius:8px;cursor:pointer
+}
+button:hover{background:#388e3c}
+canvas{display:block;margin:auto}
+</style>
+</head>
+
+<body>
+<h1>⚡Juegos del Planeta</h1>
+
+<div>
+<button onclick="seleccionarJuego('basura')">♻️ Basura</button>
+<button onclick="seleccionarJuego('flores')">🌸 Flores</button>
+<button onclick="seleccionarJuego('memoria')">🧠 Memoria</button>
+<button onclick="seleccionarJuego('rio')">🚿 Río</button>
+<button onclick="seleccionarJuego('solar')">☀️ Solar</button>
+<button onclick="reiniciar()">🔁 Reiniciar</button>
+</div>
+
+<canvas id="game"></canvas>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight-140;
+
+let juegoActual="basura";
+let jugador, basura=[], puntos=0;
+let flores=[], manchas=[], soles=[];
+let cartas=[], primera=null, bloqueado=false, puntosMemoria=0;
+
+// ========= INICIAR =========
+function iniciar(){
+  jugador={x:canvas.width/2,y:canvas.height-80,size:40,speed:4}; // 🔽 más lento
+  basura=[]; manchas=[]; soles=[];
+  puntos=0;
+
+  flores=[
+    {x:200,y:canvas.height-120,plantada:false},
+    {x:400,y:canvas.height-120,plantada:false},
+    {x:600,y:canvas.height-120,plantada:false}
+  ];
+
+  if(juegoActual==="memoria") initMemoria();
+}
+
+// ========= CONTROLES =========
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowLeft") jugador.x-=jugador.speed;
+  if(e.key==="ArrowRight") jugador.x+=jugador.speed;
+  if(e.key==="ArrowUp") jugador.y-=jugador.speed;
+  if(e.key==="ArrowDown") jugador.y+=jugador.speed;
+});
+
+// ========= COLISIÓN =========
+function colision(a,b){
+  return a.x<a.size+b.x && a.x+a.size>b.x &&
+         a.y<a.size+b.y && a.y+a.size>b.y;
+}
+
+// ========= JUEGO 1: BASURA =========
+function juegoBasura(){
+  ctx.fillStyle="#a5d6a7";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#2e7d32";
+  ctx.fillRect(jugador.x,jugador.y,jugador.size,jugador.size);
+
+  if(Math.random()<0.01){ // 🔽 menos basura
+    const t=["🧴","🥫","📄","🗑️", "🥡","🚬","🧽"];
+    basura.push({
+      x:Math.random()*canvas.width,
+      y:0,
+      s:1.2+Math.random()*1.2, // 🔽 lento
+      t:t[Math.floor(Math.random()*t.length)]
+    });
+  }
+
+  basura.forEach((b,i)=>{
+    ctx.font="26px Arial";
+    ctx.fillText(b.t,b.x,b.y);
+    b.y+=b.s;
+
+    if(colision(jugador,{x:b.x,y:b.y,size:30})){
+      puntos++;
+      basura.splice(i,1);
+    }
+    if(b.y>canvas.height) basura.splice(i,1);
+  });
+
+  ctx.fillStyle="#1b5e20";
+  ctx.font="20px Arial";
+  ctx.fillText("♻️ Basura reciclada: "+puntos,20,30);
+}
+
+// ========= JUEGO 2: FLORES =========
+function juegoFlores(){
+  ctx.fillStyle="#c8e6c9";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#1976d2";
+  ctx.fillRect(jugador.x,jugador.y,jugador.size,jugador.size);
+
+  flores.forEach(f=>{
+    ctx.fillStyle=f.plantada?"#ff4081":"#8d6e63";
+    ctx.fillRect(f.x,f.y,40,40);
+
+    if(!f.plantada && colision(jugador,{x:f.x,y:f.y,size:40})){
+      f.plantada=true;
+      puntos+=2;
+    }
+  });
+
+  ctx.fillStyle="#1b5e20";
+  ctx.font="20px Arial";
+  ctx.fillText("🌸 Flores plantadas: "+puntos,20,30);
+}
+
+// ========= JUEGO 3: MEMORIA =========
+function mezclar(a){return a.sort(()=>Math.random()-0.5);}
+function initMemoria(){
+  puntosMemoria=0;primera=null;bloqueado=false;
+  const ico=["♻️","🌳","💧","☀️","🌎","🍃","🐢","🐠","🦋","🌱",
+             "🌾","🌴","🐝","🪴","🌊","🌻","🍀","🌼","🦜","🐳",
+             "🐘","🦒","🐍","🦎","🌲"];
+  const d=mezclar([...ico,...ico]);
+  cartas=[];
+  const cols=Math.floor(canvas.width/90);
+
+  d.forEach((v,i)=>{
+    cartas.push({
+      v,abierta:false,
+      x:(i%cols)*80+20,
+      y:Math.floor(i/cols)*100+60
+    });
+  });
+}
+
+canvas.addEventListener("click",e=>{
+  if(juegoActual!=="memoria"||bloqueado)return;
+  const r=canvas.getBoundingClientRect();
+  const x=e.clientX-r.left,y=e.clientY-r.top;
+
+  cartas.forEach(c=>{
+    if(!c.abierta && x>c.x&&x<c.x+70&&y>c.y&&y<c.y+90){
+      c.abierta=true;
+      if(!primera) primera=c;
+      else if(primera.v===c.v){puntosMemoria++;primera=null;}
+      else{
+        bloqueado=true;
+        setTimeout(()=>{
+          c.abierta=false;
+          primera.abierta=false;
+          primera=null;
+          bloqueado=false;
+        },800); // 🔽 más tiempo para ver
+      }
+    }
+  });
+});
+
+function juegoMemoria(){
+  ctx.fillStyle="#bbdefb";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  cartas.forEach(c=>{
+    ctx.fillStyle="#fff";
+    ctx.fillRect(c.x,c.y,70,90);
+    ctx.strokeRect(c.x,c.y,70,90);
+    if(c.abierta){
+      ctx.font="28px Arial";
+      ctx.fillText(c.v,c.x+18,c.y+55);
+    }
+  });
+
+  ctx.fillStyle="#000";
+  ctx.font="22px Arial";
+  ctx.fillText("🧠 Parejas: "+puntosMemoria+"/25",20,30);
+}
+
+// ========= JUEGO 4: RÍO =========
+function juegoRio(){
+  ctx.fillStyle="#4fc3f7";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#ffeb3b";
+  ctx.fillRect(jugador.x,jugador.y,40,30);
+
+  if(Math.random()<0.015){ // 🔽 menos manchas
+    manchas.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height});
+  }
+
+  manchas.forEach((m,i)=>{
+    ctx.fillStyle="#5d4037";
+    ctx.beginPath();
+    ctx.arc(m.x,m.y,15,0,Math.PI*2);
+    ctx.fill();
+
+    if(colision(jugador,{x:m.x,y:m.y,size:30})){
+      puntos++;
+      manchas.splice(i,1);
+    }
+  });
+
+  ctx.fillStyle="#01579b";
+  ctx.font="20px Arial";
+  ctx.fillText("🚿 Río limpio: "+puntos,20,30);
+}
+
+// ========= JUEGO 5: SOLAR =========
+function juegoSolar(){
+  ctx.fillStyle="#fff9c4";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  ctx.fillStyle="#424242";
+  ctx.fillRect(jugador.x,jugador.y,50,20);
+
+  if(Math.random()<0.02){ // 🔽 menos soles
+    soles.push({x:Math.random()*canvas.width,y:0});
+  }
+
+  soles.forEach((s,i)=>{
+    ctx.font="26px Arial";
+    ctx.fillText("☀️",s.x,s.y);
+    s.y+=1.8; // 🔽 lento
+
+    if(colision(jugador,{x:s.x,y:s.y,size:30})){
+      puntos++;
+      soles.splice(i,1);
+    }
+  });
+
+  ctx.fillStyle="#f57f17";
+  ctx.font="20px Arial";
+  ctx.fillText("⚡ Energía solar: "+puntos,20,30);
+}
+
+// ========= LOOP =========
+function loop(){
+  if(juegoActual==="basura") juegoBasura();
+  if(juegoActual==="flores") juegoFlores();
+  if(juegoActual==="memoria") juegoMemoria();
+  if(juegoActual==="rio") juegoRio();
+  if(juegoActual==="solar") juegoSolar();
+  requestAnimationFrame(loop);
+}
+
+function seleccionarJuego(j){juegoActual=j;reiniciar();}
+function reiniciar(){iniciar();}
+
+iniciar();
+loop();
+</script>
+</body>
+</html>
